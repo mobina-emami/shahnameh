@@ -66,7 +66,7 @@ export function HeroArt({ className = "" }: { className?: string }) {
 
       {/* The Simurgh: gold line-work, drawn on entrance */}
       <g data-layer="bird">
-        <g transform="translate(600 360) scale(0.72)">
+        <g transform="translate(600 320) scale(0.62)">
           <Simurgh />
         </g>
       </g>
