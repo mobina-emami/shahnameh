@@ -15,11 +15,11 @@ const H = 1024;
 const SRC = "/hero/simurgh-1536.webp";
 
 // Whole wing, used to cut the moving layer.
-const FRONT = "580,470 640,350 720,220 900,100 1060,30 1180,0 1536,0 1536,435 1290,495 1050,590 940,565 860,600 720,640 600,560";
-const BACK = "0,0 300,0 330,40 390,110 400,170 360,250 335,330 328,410 352,480 380,560 300,575 180,470 40,340 0,300";
+const FRONT = "555,525 640,450 700,420 760,300 880,150 940,110 1000,60 1080,0 1536,0 1536,340 1400,390 1240,470 1080,560 920,640 760,660 600,600";
+const BACK = "120,140 200,40 360,0 680,0 700,120 690,300 640,400 560,400 500,350 496,220 490,200 400,184 300,200 220,260 150,280 120,220";
 // Outer part of each wing, hidden on the body layer.
-const FRONT_OUTER = "680,340 760,180 900,100 1060,30 1180,0 1536,0 1536,420 1290,470 1050,560 900,555 780,520";
-const BACK_OUTER = "0,0 300,0 330,40 320,150 270,280 240,400 120,380 0,290";
+const FRONT_OUTER = "690,445 705,410 745,295 860,140 920,100 985,50 1060,0 1536,0 1536,330 1400,375 1240,445 1080,520 900,580 760,560";
+const BACK_OUTER = "130,150 200,40 360,0 680,0 690,120 650,260 560,240 480,190 400,170 300,190 220,240 150,260";
 
 export function Simurgh({ className = "" }: { className?: string }) {
   const href = asset(SRC);
@@ -45,15 +45,15 @@ export function Simurgh({ className = "" }: { className?: string }) {
           </radialGradient>
         </defs>
 
-        <ellipse className="sim-glow" cx="700" cy="480" rx="620" ry="420" fill="url(#sim-glow)" />
+        <ellipse className="sim-glow" cx="740" cy="500" rx="620" ry="420" fill="url(#sim-glow)" />
 
-        <g id="sim-wing-back" data-pivot="360 520">
+        <g id="sim-wing-back" data-pivot="540 380">
           <image href={href} width={W} height={H} clipPath="url(#sim-clip-back)" />
         </g>
         <g id="sim-body" data-pivot="600 600">
           <image href={href} width={W} height={H} mask="url(#sim-mask-body)" />
         </g>
-        <g id="sim-wing-front" data-pivot="600 545">
+        <g id="sim-wing-front" data-pivot="560 560">
           <image href={href} width={W} height={H} clipPath="url(#sim-clip-front)" />
         </g>
       </g>
