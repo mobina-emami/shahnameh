@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ─────────────────────────
+   «جوهر و زر» — ink and gold. One source of truth for colour, type,
+   space, radius, shadow, motion, z-index and breakpoints.            */
+
+@theme {
+  /* Colour: manuscript ink, burgundy lacquer, leaf gold, parchment */
+  --color-ink: #11100f;
+  --color-ink-2: #1a1816;
+  --color-charcoal: #24211f;
+  --color-stone: #77716a;
+  --color-parchment: #e8dcc1;
+  --color-parchment-2: #d9caa6;
+  --color-burgundy: #651d2a;
+  --color-burgundy-hi: #8a2a3a;
+  --color-gold: #c6a15b;
+  --color-gold-hi: #e3c588;
+  --color-lapis: #1f3a5f;     /* miniature-painting sky blue, accent only */
+  --color-fire: #d9622b;      /* Siavash / Sadeh fire moments only */
+  --color-div: #2e3b2a;       /* demon scenes: mossy shadow green */
+
+  /* Type */
+  --font-sans: var(--ff-ui), system-ui, sans-serif;
+  --font-display: var(--ff-display), var(--ff-ui), sans-serif;
+  --font-poem: var(--ff-nastaliq), var(--ff-ui), serif;
+
+  --text-caption: 0.8125rem;
+  --text-body: 1.0625rem;
+  --text-lead: 1.3125rem;
+  --text-h3: 1.75rem;
+  --text-h2: clamp(2.25rem, 4vw, 3.25rem);
+  --text-h1: clamp(3rem, 8vw, 6.5rem);
+  --text-impact: clamp(4rem, 14vw, 11rem);
+
+  /* Space (8-pt rhythm) */
+  --spacing: 0.25rem;
+
+  /* Radius: manuscripts are square; only controls get soft corners */
+  --radius-none: 0;
+  --radius-control: 0.375rem;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-panel: 0 1px 0 rgb(198 161 91 / 0.25), 0 24px 48px -24px rgb(0 0 0 / 0.8);
+  --shadow-gold: 0 0 0 1px rgb(198 161 91 / 0.6), 0 0 24px rgb(198 161 91 / 0.18);
+
+  /* Motion */
+  --ease-brush: cubic-bezier(0.22, 1, 0.36, 1);      /* ink stroke settles */
+  --ease-strike: cubic-bezier(0.7, 0, 0.84, 0);      /* wind-up before impact */
+  --ease-float: cubic-bezier(0.45, 0, 0.55, 1);      /* feathers, smoke */
+
+  /* Breakpoints */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+:root {
+  --dur-instant: 90ms;   /* impact frame flash */
+  --dur-quick: 180ms;    /* hover */
+  --dur-base: 320ms;     /* reveal */
+  --dur-scene: 900ms;    /* chapter transition */
+
+  --z-base: 0;
+  --z-panel: 10;
+  --z-fx: 20;
+  --z-nav: 40;
+  --z-player: 50;
+  --z-overlay: 60;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+
+html {
+  background: var(--color-ink);
+  color: var(--color-parchment);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+}
+
+body {
+  font-size: var(--text-body);
+  line-height: 1.9;
+}
+
+::selection {
+  background: var(--color-burgundy);
+  color: var(--color-parchment);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Paper grain, drawn once, used by any surface that wants it */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Poetry: a couplet is two hemistichs on one line on wide screens */
+.beyt {
+  font-family: var(--font-poem);
+  line-height: 2.6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3rem;
+  text-align: center;
+}
+@media (max-width: 40rem) {
+  .beyt { grid-template-columns: 1fr; row-gap: 0; }
+}
+
+
+/* ───────────────────────── Scene moods ─────────────────────────
+   Set by src/lib/mood.ts on <html data-mood>. Tints fade over a scene beat. */
+.mood-tint {
+  opacity: 0;
+  transition: opacity var(--dur-scene) var(--ease-float), background var(--dur-scene) var(--ease-float);
+}
+html[data-mood="simurgh"] .mood-tint {
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 20%, rgb(198 161 91 / 0.14), transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgb(31 58 95 / 0.35), transparent 70%);
+}
+html[data-mood="zahhak"] .mood-tint {
+  opacity: 1;
+  background: radial-gradient(ellipse at center, transparent 25%, rgb(8 10 6 / 0.82) 100%),
+    linear-gradient(rgb(46 59 42 / 0.25), rgb(46 59 42 / 0.25));
+}
+html[data-mood="fire"] .mood-tint {
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 110%, rgb(217 98 43 / 0.32), transparent 65%);
+}
+html[data-mood="battle"] .mood-tint {
+  opacity: 1;
+  background: radial-gradient(ellipse at center, transparent 45%, rgb(101 29 42 / 0.45) 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

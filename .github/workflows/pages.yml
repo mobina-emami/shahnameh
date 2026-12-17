@@ -1,0 +1,54 @@
+﻿# Builds the static version of the site and publishes it on GitHub Pages.
+# Search, audio and book pages come from the laptop's semantic_media_rag API
+# (http://localhost:8000 by default), so they work only while it is running.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Remove server-only routes and unpublished files
+        run: node scripts/prepare_static.mjs
+      - name: Build static export
+        env:
+          STATIC_EXPORT: "1"
+          # project pages live under /<repo>; a <user>.github.io repo lives at /
+          BASE_PATH: ${{ !endsWith(github.event.repository.name, '.github.io') && format('/{0}', github.event.repository.name) || '' }}
+          NEXT_PUBLIC_RAG_URL: ${{ vars.RAG_URL || 'http://localhost:8000' }}
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npx next build
+      - run: touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

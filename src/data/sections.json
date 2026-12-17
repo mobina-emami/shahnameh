@@ -1,0 +1,612 @@
+[
+ {
+  "order": 1,
+  "ganjoorId": 34,
+  "title": "آغاز کتاب",
+  "slug": "aghaz",
+  "url": "https://ganjoor.net/ferdousi/shahname/aghaz",
+  "era": "prologue",
+  "parts": 12,
+  "couplets": 225
+ },
+ {
+  "order": 2,
+  "ganjoorId": 35,
+  "title": "کیومرث",
+  "slug": "qmars",
+  "url": "https://ganjoor.net/ferdousi/shahname/qmars",
+  "era": "myth",
+  "parts": 2,
+  "couplets": 72
+ },
+ {
+  "order": 3,
+  "ganjoorId": 36,
+  "title": "هوشنگ",
+  "slug": "hushang",
+  "url": "https://ganjoor.net/ferdousi/shahname/hushang",
+  "era": "myth",
+  "parts": 3,
+  "couplets": 38
+ },
+ {
+  "order": 4,
+  "ganjoorId": 37,
+  "title": "طهمورث",
+  "slug": "tahmoores",
+  "url": "https://ganjoor.net/ferdousi/shahname/tahmoores",
+  "era": "myth",
+  "parts": 1,
+  "couplets": 46
+ },
+ {
+  "order": 5,
+  "ganjoorId": 38,
+  "title": "جمشید",
+  "slug": "jamshid",
+  "url": "https://ganjoor.net/ferdousi/shahname/jamshid",
+  "era": "myth",
+  "parts": 4,
+  "couplets": 192
+ },
+ {
+  "order": 6,
+  "ganjoorId": 39,
+  "title": "ضحاک",
+  "slug": "zahak",
+  "url": "https://ganjoor.net/ferdousi/shahname/zahak",
+  "era": "myth",
+  "parts": 12,
+  "couplets": 470
+ },
+ {
+  "order": 7,
+  "ganjoorId": 40,
+  "title": "فریدون",
+  "slug": "fereydoon",
+  "url": "https://ganjoor.net/ferdousi/shahname/fereydoon",
+  "era": "myth",
+  "parts": 20,
+  "couplets": 898
+ },
+ {
+  "order": 8,
+  "ganjoorId": 41,
+  "title": "منوچهر",
+  "slug": "manoochehr",
+  "url": "https://ganjoor.net/ferdousi/shahname/manoochehr",
+  "era": "heroic",
+  "parts": 28,
+  "couplets": 1654
+ },
+ {
+  "order": 9,
+  "ganjoorId": 42,
+  "title": "پادشاهی نوذر",
+  "slug": "nozar",
+  "url": "https://ganjoor.net/ferdousi/shahname/nozar",
+  "era": "heroic",
+  "parts": 13,
+  "couplets": 543
+ },
+ {
+  "order": 10,
+  "ganjoorId": 43,
+  "title": "پادشاهی زوطهماسپ",
+  "slug": "zutahmasb",
+  "url": "https://ganjoor.net/ferdousi/shahname/zutahmasb",
+  "era": "heroic",
+  "parts": 1,
+  "couplets": 45
+ },
+ {
+  "order": 11,
+  "ganjoorId": 44,
+  "title": "پادشاهی گرشاسپ",
+  "slug": "garshasp",
+  "url": "https://ganjoor.net/ferdousi/shahname/garshasp",
+  "era": "heroic",
+  "parts": 5,
+  "couplets": 206
+ },
+ {
+  "order": 12,
+  "ganjoorId": 45,
+  "title": "کیقباد",
+  "slug": "kqobad",
+  "url": "https://ganjoor.net/ferdousi/shahname/kqobad",
+  "era": "heroic",
+  "parts": 5,
+  "couplets": 202
+ },
+ {
+  "order": 13,
+  "ganjoorId": 46,
+  "title": "پادشاهی کی‌کاووس و رفتن او به مازندران",
+  "slug": "kkavoos",
+  "url": "https://ganjoor.net/ferdousi/shahname/kkavoos",
+  "era": "heroic",
+  "parts": 17,
+  "couplets": 915
+ },
+ {
+  "order": 14,
+  "ganjoorId": 47,
+  "title": "رزم کاووس با شاه هاماوران",
+  "slug": "hamavaran",
+  "url": "https://ganjoor.net/ferdousi/shahname/hamavaran",
+  "era": "heroic",
+  "parts": 12,
+  "couplets": 624
+ },
+ {
+  "order": 15,
+  "ganjoorId": 48,
+  "title": "سهراب",
+  "slug": "sohrab",
+  "url": "https://ganjoor.net/ferdousi/shahname/sohrab",
+  "era": "heroic",
+  "parts": 21,
+  "couplets": 1057
+ },
+ {
+  "order": 16,
+  "ganjoorId": 49,
+  "title": "داستان سیاوش",
+  "slug": "siavosh",
+  "url": "https://ganjoor.net/ferdousi/shahname/siavosh",
+  "era": "heroic",
+  "parts": 22,
+  "couplets": 3775
+ },
+ {
+  "order": 17,
+  "ganjoorId": 50,
+  "title": "پادشاهی کیخسرو شصت سال بود",
+  "slug": "kkhosro",
+  "url": "https://ganjoor.net/ferdousi/shahname/kkhosro",
+  "era": "heroic",
+  "parts": 3,
+  "couplets": 379
+ },
+ {
+  "order": 18,
+  "ganjoorId": 51,
+  "title": "گفتار اندر داستان فرود سیاوش",
+  "slug": "forood",
+  "url": "https://ganjoor.net/ferdousi/shahname/forood",
+  "era": "heroic",
+  "parts": 25,
+  "couplets": 1276
+ },
+ {
+  "order": 19,
+  "ganjoorId": 52,
+  "title": "داستان کاموس کشانی",
+  "slug": "kamoos",
+  "url": "https://ganjoor.net/ferdousi/shahname/kamoos",
+  "era": "heroic",
+  "parts": 16,
+  "couplets": 1472
+ },
+ {
+  "order": 20,
+  "ganjoorId": 53,
+  "title": "داستان خاقان چین",
+  "slug": "khaghan",
+  "url": "https://ganjoor.net/ferdousi/shahname/khaghan",
+  "era": "heroic",
+  "parts": 17,
+  "couplets": 1422
+ },
+ {
+  "order": 21,
+  "ganjoorId": 54,
+  "title": "داستان اکوان دیو",
+  "slug": "akvan",
+  "url": "https://ganjoor.net/ferdousi/shahname/akvan",
+  "era": "heroic",
+  "parts": 1,
+  "couplets": 193
+ },
+ {
+  "order": 22,
+  "ganjoorId": 55,
+  "title": "داستان بیژن و منیژه",
+  "slug": "bizhan",
+  "url": "https://ganjoor.net/ferdousi/shahname/bizhan",
+  "era": "heroic",
+  "parts": 14,
+  "couplets": 1312
+ },
+ {
+  "order": 23,
+  "ganjoorId": 56,
+  "title": "داستان دوازده رخ",
+  "slug": "12rokh",
+  "url": "https://ganjoor.net/ferdousi/shahname/12rokh",
+  "era": "heroic",
+  "parts": 38,
+  "couplets": 2518
+ },
+ {
+  "order": 24,
+  "ganjoorId": 57,
+  "title": "جنگ بزرگ کیخسرو با افراسیاب",
+  "slug": "mahmood",
+  "url": "https://ganjoor.net/ferdousi/shahname/mahmood",
+  "era": "heroic",
+  "parts": 47,
+  "couplets": 3104
+ },
+ {
+  "order": 25,
+  "ganjoorId": 58,
+  "title": "پادشاهی لهراسپ",
+  "slug": "lohrasp",
+  "url": "https://ganjoor.net/ferdousi/shahname/lohrasp",
+  "era": "heroic",
+  "parts": 17,
+  "couplets": 899
+ },
+ {
+  "order": 26,
+  "ganjoorId": 59,
+  "title": "پادشاهی گشتاسپ صد و بیست سال بود",
+  "slug": "goshtasp",
+  "url": "https://ganjoor.net/ferdousi/shahname/goshtasp",
+  "era": "heroic",
+  "parts": 33,
+  "couplets": 1522
+ },
+ {
+  "order": 27,
+  "ganjoorId": 60,
+  "title": "داستان هفتخوان اسفندیار",
+  "slug": "7esfandyar",
+  "url": "https://ganjoor.net/ferdousi/shahname/7esfandyar",
+  "era": "heroic",
+  "parts": 15,
+  "couplets": 848
+ },
+ {
+  "order": 28,
+  "ganjoorId": 61,
+  "title": "داستان رستم و اسفندیار",
+  "slug": "esfandyar",
+  "url": "https://ganjoor.net/ferdousi/shahname/esfandyar",
+  "era": "heroic",
+  "parts": 31,
+  "couplets": 1681
+ },
+ {
+  "order": 29,
+  "ganjoorId": 62,
+  "title": "داستان رستم و شغاد",
+  "slug": "shqad",
+  "url": "https://ganjoor.net/ferdousi/shahname/shqad",
+  "era": "heroic",
+  "parts": 8,
+  "couplets": 357
+ },
+ {
+  "order": 30,
+  "ganjoorId": 63,
+  "title": "پادشاهی بهمن اسفندیار صد و دوازده سال بود",
+  "slug": "bahman",
+  "url": "https://ganjoor.net/ferdousi/shahname/bahman",
+  "era": "historic",
+  "parts": 5,
+  "couplets": 186
+ },
+ {
+  "order": 31,
+  "ganjoorId": 64,
+  "title": "پادشاهی همای چهرزاد سی و دو سال بود",
+  "slug": "homa",
+  "url": "https://ganjoor.net/ferdousi/shahname/homa",
+  "era": "historic",
+  "parts": 7,
+  "couplets": 322
+ },
+ {
+  "order": 32,
+  "ganjoorId": 65,
+  "title": "پادشاهی داراب دوازده سال بود",
+  "slug": "darab",
+  "url": "https://ganjoor.net/ferdousi/shahname/darab",
+  "era": "historic",
+  "parts": 4,
+  "couplets": 134
+ },
+ {
+  "order": 33,
+  "ganjoorId": 66,
+  "title": "پادشاهی دارای داراب چهارده سال بود",
+  "slug": "dara",
+  "url": "https://ganjoor.net/ferdousi/shahname/dara",
+  "era": "historic",
+  "parts": 10,
+  "couplets": 453
+ },
+ {
+  "order": 34,
+  "ganjoorId": 67,
+  "title": "پادشاهی اسکندر",
+  "slug": "eskandar",
+  "url": "https://ganjoor.net/ferdousi/shahname/eskandar",
+  "era": "historic",
+  "parts": 47,
+  "couplets": 1929
+ },
+ {
+  "order": 35,
+  "ganjoorId": 68,
+  "title": "پادشاهی اشکانیان",
+  "slug": "ashkanian",
+  "url": "https://ganjoor.net/ferdousi/shahname/ashkanian",
+  "era": "historic",
+  "parts": 21,
+  "couplets": 777
+ },
+ {
+  "order": 36,
+  "ganjoorId": 69,
+  "title": "پادشاهی اردشیر",
+  "slug": "ardeshir",
+  "url": "https://ganjoor.net/ferdousi/shahname/ardeshir",
+  "era": "historic",
+  "parts": 14,
+  "couplets": 689
+ },
+ {
+  "order": 37,
+  "ganjoorId": 70,
+  "title": "پادشاهی شاپور پسر اردشیر سی و یک سال بود",
+  "slug": "shapoor",
+  "url": "https://ganjoor.net/ferdousi/shahname/shapoor",
+  "era": "historic",
+  "parts": 3,
+  "couplets": 93
+ },
+ {
+  "order": 38,
+  "ganjoorId": 71,
+  "title": "پادشاهی اورمزد",
+  "slug": "oormazd",
+  "url": "https://ganjoor.net/ferdousi/shahname/oormazd",
+  "era": "historic",
+  "parts": 2,
+  "couplets": 95
+ },
+ {
+  "order": 39,
+  "ganjoorId": 72,
+  "title": "پادشاهی بهرام اورمزد",
+  "slug": "bahram",
+  "url": "https://ganjoor.net/ferdousi/shahname/bahram",
+  "era": "historic",
+  "parts": 2,
+  "couplets": 39
+ },
+ {
+  "order": 40,
+  "ganjoorId": 73,
+  "title": "پادشاهی بهرام نوزده سال بود",
+  "slug": "bahram19",
+  "url": "https://ganjoor.net/ferdousi/shahname/bahram19",
+  "era": "historic",
+  "parts": 1,
+  "couplets": 29
+ },
+ {
+  "order": 41,
+  "ganjoorId": 74,
+  "title": "پادشاهی بهرام بهرامیان",
+  "slug": "bahramian",
+  "url": "https://ganjoor.net/ferdousi/shahname/bahramian",
+  "era": "historic",
+  "parts": 1,
+  "couplets": 15
+ },
+ {
+  "order": 42,
+  "ganjoorId": 75,
+  "title": "پادشاهی نرسی بهرام",
+  "slug": "nrsi",
+  "url": "https://ganjoor.net/ferdousi/shahname/nrsi",
+  "era": "historic",
+  "parts": 1,
+  "couplets": 24
+ },
+ {
+  "order": 43,
+  "ganjoorId": 76,
+  "title": "پادشاهی اورمزد نرسی",
+  "slug": "oorner",
+  "url": "https://ganjoor.net/ferdousi/shahname/oorner",
+  "era": "historic",
+  "parts": 1,
+  "couplets": 39
+ },
+ {
+  "order": 44,
+  "ganjoorId": 77,
+  "title": "پادشاهی شاپور ذوالاکتاف",
+  "slug": "zolaktaf",
+  "url": "https://ganjoor.net/ferdousi/shahname/zolaktaf",
+  "era": "historic",
+  "parts": 16,
+  "couplets": 659
+ },
+ {
+  "order": 45,
+  "ganjoorId": 79,
+  "title": "پادشاهی اردشیر نکوکار",
+  "slug": "nekookar",
+  "url": "https://ganjoor.net/ferdousi/shahname/nekookar",
+  "era": "historic",
+  "parts": 1,
+  "couplets": 17
+ },
+ {
+  "order": 46,
+  "ganjoorId": 80,
+  "title": "پادشاهی شاپور سوم",
+  "slug": "shapoor3",
+  "url": "https://ganjoor.net/ferdousi/shahname/shapoor3",
+  "era": "historic",
+  "parts": 1,
+  "couplets": 34
+ },
+ {
+  "order": 47,
+  "ganjoorId": 81,
+  "title": "پادشاهی بهرام شاپور",
+  "slug": "bahpoor",
+  "url": "https://ganjoor.net/ferdousi/shahname/bahpoor",
+  "era": "historic",
+  "parts": 1,
+  "couplets": 33
+ },
+ {
+  "order": 48,
+  "ganjoorId": 82,
+  "title": "پادشاهی یزدگرد بزه‌گر",
+  "slug": "bezehgar",
+  "url": "https://ganjoor.net/ferdousi/shahname/bezehgar",
+  "era": "historic",
+  "parts": 17,
+  "couplets": 692
+ },
+ {
+  "order": 49,
+  "ganjoorId": 83,
+  "title": "پادشاهی بهرام گور",
+  "slug": "bahgoor",
+  "url": "https://ganjoor.net/ferdousi/shahname/bahgoor",
+  "era": "historic",
+  "parts": 46,
+  "couplets": 2592
+ },
+ {
+  "order": 50,
+  "ganjoorId": 84,
+  "title": "پادشاهی یزدگرد هجده سال بود",
+  "slug": "yazdgerd",
+  "url": "https://ganjoor.net/ferdousi/shahname/yazdgerd",
+  "era": "historic",
+  "parts": 4,
+  "couplets": 373
+ },
+ {
+  "order": 51,
+  "ganjoorId": 85,
+  "title": "پادشاهی قباد چهل و سه سال بود",
+  "slug": "qobad",
+  "url": "https://ganjoor.net/ferdousi/shahname/qobad",
+  "era": "historic",
+  "parts": 2,
+  "couplets": 389
+ },
+ {
+  "order": 52,
+  "ganjoorId": 86,
+  "title": "پادشاهی کسری نوشین روان چهل و هشت سال بود",
+  "slug": "anooshirvan",
+  "url": "https://ganjoor.net/ferdousi/shahname/anooshirvan",
+  "era": "historic",
+  "parts": 92,
+  "couplets": 4467
+ },
+ {
+  "order": 53,
+  "ganjoorId": 87,
+  "title": "پادشاهی هرمزد دوازده سال بود",
+  "slug": "hormozd",
+  "url": "https://ganjoor.net/ferdousi/shahname/hormozd",
+  "era": "historic",
+  "parts": 10,
+  "couplets": 1886
+ },
+ {
+  "order": 54,
+  "ganjoorId": 88,
+  "title": "پادشاهی خسرو پرویز",
+  "slug": "parviz",
+  "url": "https://ganjoor.net/ferdousi/shahname/parviz",
+  "era": "historic",
+  "parts": 76,
+  "couplets": 4083
+ },
+ {
+  "order": 55,
+  "ganjoorId": 89,
+  "title": "پادشاهی شیرویه",
+  "slug": "shirooye",
+  "url": "https://ganjoor.net/ferdousi/shahname/shirooye",
+  "era": "historic",
+  "parts": 6,
+  "couplets": 600
+ },
+ {
+  "order": 56,
+  "ganjoorId": 90,
+  "title": "پادشاهی اردشیر شیروی",
+  "slug": "ardeshiroo",
+  "url": "https://ganjoor.net/ferdousi/shahname/ardeshiroo",
+  "era": "historic",
+  "parts": 2,
+  "couplets": 50
+ },
+ {
+  "order": 57,
+  "ganjoorId": 92,
+  "title": "پادشاهی فرایین",
+  "slug": "farayeen",
+  "url": "https://ganjoor.net/ferdousi/shahname/farayeen",
+  "era": "historic",
+  "parts": 1,
+  "couplets": 52
+ },
+ {
+  "order": 58,
+  "ganjoorId": 93,
+  "title": "پادشاهی پوران دخت",
+  "slug": "pooran",
+  "url": "https://ganjoor.net/ferdousi/shahname/pooran",
+  "era": "historic",
+  "parts": 1,
+  "couplets": 23
+ },
+ {
+  "order": 59,
+  "ganjoorId": 94,
+  "title": "پادشاهی آزرم دخت",
+  "slug": "azarmdokht",
+  "url": "https://ganjoor.net/ferdousi/shahname/azarmdokht",
+  "era": "historic",
+  "parts": 1,
+  "couplets": 11
+ },
+ {
+  "order": 60,
+  "ganjoorId": 95,
+  "title": "پادشاهی فرخ زاد",
+  "slug": "farrokh",
+  "url": "https://ganjoor.net/ferdousi/shahname/farrokh",
+  "era": "historic",
+  "parts": 1,
+  "couplets": 15
+ },
+ {
+  "order": 61,
+  "ganjoorId": 96,
+  "title": "پادشاهی یزدگرد",
+  "slug": "yazdgerd3",
+  "url": "https://ganjoor.net/ferdousi/shahname/yazdgerd3",
+  "era": "historic",
+  "parts": 17,
+  "couplets": 865
+ }
+]

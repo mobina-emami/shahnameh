@@ -1,0 +1,258 @@
+[
+ {
+  "id": "cd01-t1",
+  "cd": 1,
+  "track": 1,
+  "file": "CD 01 - Track 1.mp3",
+  "seconds": 1849,
+  "bytes": 14795985
+ },
+ {
+  "id": "cd01-t2",
+  "cd": 1,
+  "track": 2,
+  "file": "CD 01 - Track 2.mp3",
+  "seconds": 1770,
+  "bytes": 14160688
+ },
+ {
+  "id": "cd02-t1",
+  "cd": 2,
+  "track": 1,
+  "file": "CD 02 - Track 1.mp3",
+  "seconds": 1918,
+  "bytes": 7675163
+ },
+ {
+  "id": "cd02-t2",
+  "cd": 2,
+  "track": 2,
+  "file": "CD 02 - Track 2.mp3",
+  "seconds": 1951,
+  "bytes": 7807319
+ },
+ {
+  "id": "cd03-t1",
+  "cd": 3,
+  "track": 1,
+  "file": "CD 03 - Track 1.mp3",
+  "seconds": 1833,
+  "bytes": 14665982
+ },
+ {
+  "id": "cd03-t2",
+  "cd": 3,
+  "track": 2,
+  "file": "CD 03 - Track 2.mp3",
+  "seconds": 1845,
+  "bytes": 14762959
+ },
+ {
+  "id": "cd04-t1",
+  "cd": 4,
+  "track": 1,
+  "file": "CD 04 - Track 1.mp3",
+  "seconds": 1843,
+  "bytes": 14748123
+ },
+ {
+  "id": "cd04-t2",
+  "cd": 4,
+  "track": 2,
+  "file": "CD 04 - Track 2.mp3",
+  "seconds": 1821,
+  "bytes": 14575297
+ },
+ {
+  "id": "cd05-t1",
+  "cd": 5,
+  "track": 1,
+  "file": "CD 05 - Track 1.mp3",
+  "seconds": 1822,
+  "bytes": 14580935
+ },
+ {
+  "id": "cd05-t2",
+  "cd": 5,
+  "track": 2,
+  "file": "CD 05 - Track 2.mp3",
+  "seconds": 1807,
+  "bytes": 14462872
+ },
+ {
+  "id": "cd06-t1",
+  "cd": 6,
+  "track": 1,
+  "file": "CD 06 - Track 1.mp3",
+  "seconds": 1839,
+  "bytes": 14718036
+ },
+ {
+  "id": "cd06-t2",
+  "cd": 6,
+  "track": 2,
+  "file": "CD 06 - Track 2.mp3",
+  "seconds": 1844,
+  "bytes": 14755861
+ },
+ {
+  "id": "cd07-t1",
+  "cd": 7,
+  "track": 1,
+  "file": "CD 07 - Track 1.mp3",
+  "seconds": 1846,
+  "bytes": 14770699
+ },
+ {
+  "id": "cd07-t2",
+  "cd": 7,
+  "track": 2,
+  "file": "CD 07 - Track 2.mp3",
+  "seconds": 1842,
+  "bytes": 14742277
+ },
+ {
+  "id": "cd08-t1",
+  "cd": 8,
+  "track": 1,
+  "file": "CD 08 - Track 1.mp3",
+  "seconds": 1854,
+  "bytes": 14837571
+ },
+ {
+  "id": "cd08-t2",
+  "cd": 8,
+  "track": 2,
+  "file": "CD 08 - Track 2.mp3",
+  "seconds": 1831,
+  "bytes": 14651573
+ },
+ {
+  "id": "cd09-t1",
+  "cd": 9,
+  "track": 1,
+  "file": "CD 09 - Track 1.mp3",
+  "seconds": 1559,
+  "bytes": 12472845
+ },
+ {
+  "id": "cd09-t2",
+  "cd": 9,
+  "track": 2,
+  "file": "CD 09 - Track 2.mp3",
+  "seconds": 1555,
+  "bytes": 12444842
+ },
+ {
+  "id": "cd10-t1",
+  "cd": 10,
+  "track": 1,
+  "file": "CD 10 - Track 1.mp3",
+  "seconds": 1527,
+  "bytes": 12214964
+ },
+ {
+  "id": "cd10-t2",
+  "cd": 10,
+  "track": 2,
+  "file": "CD 10 - Track 2.mp3",
+  "seconds": 1530,
+  "bytes": 12244221
+ },
+ {
+  "id": "cd11-t1",
+  "cd": 11,
+  "track": 1,
+  "file": "CD 11 - Track 1.mp3",
+  "seconds": 1710,
+  "bytes": 13678866
+ },
+ {
+  "id": "cd11-t2",
+  "cd": 11,
+  "track": 2,
+  "file": "CD 11 - Track 2.mp3",
+  "seconds": 1706,
+  "bytes": 13649400
+ },
+ {
+  "id": "cd12-t1",
+  "cd": 12,
+  "track": 1,
+  "file": "CD 12 - Track 1.mp3",
+  "seconds": 1591,
+  "bytes": 12729263
+ },
+ {
+  "id": "cd12-t2",
+  "cd": 12,
+  "track": 2,
+  "file": "CD 12 - Track 2.mp3",
+  "seconds": 1597,
+  "bytes": 12779627
+ },
+ {
+  "id": "cd13-t1",
+  "cd": 13,
+  "track": 1,
+  "file": "CD 13 - Track 1.mp3",
+  "seconds": 1462,
+  "bytes": 11694605
+ },
+ {
+  "id": "cd13-t2",
+  "cd": 13,
+  "track": 2,
+  "file": "CD 13 - Track 2.mp3",
+  "seconds": 1461,
+  "bytes": 11688963
+ },
+ {
+  "id": "cd14-t1",
+  "cd": 14,
+  "track": 1,
+  "file": "CD 14 - Track 1.mp3",
+  "seconds": 1592,
+  "bytes": 12733234
+ },
+ {
+  "id": "cd14-t2",
+  "cd": 14,
+  "track": 2,
+  "file": "CD 14 - Track 2.mp3",
+  "seconds": 1589,
+  "bytes": 12711500
+ },
+ {
+  "id": "cd15-t1",
+  "cd": 15,
+  "track": 1,
+  "file": "CD 15 - Track 1.mp3",
+  "seconds": 1642,
+  "bytes": 13137818
+ },
+ {
+  "id": "cd15-t2",
+  "cd": 15,
+  "track": 2,
+  "file": "CD 15 - Track 2.mp3",
+  "seconds": 1639,
+  "bytes": 13111278
+ },
+ {
+  "id": "cd16-t1",
+  "cd": 16,
+  "track": 1,
+  "file": "CD 16 - Track 1.mp3",
+  "seconds": 1524,
+  "bytes": 12195111
+ },
+ {
+  "id": "cd16-t2",
+  "cd": 16,
+  "track": 2,
+  "file": "CD 16 - Track 2.mp3",
+  "seconds": 1525,
+  "bytes": 12199918
+ }
+]
