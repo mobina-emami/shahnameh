@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { familyCounts, familyTrees } from "@/lib/family";
+import { familyCounts, familyGraph, familyTrees } from "@/lib/family";
+import { layoutFamily } from "@/lib/familyLayout";
 import { Person } from "@/components/family/FamilyTree";
+import { FamilyChart } from "@/components/family/FamilyChart";
 import { SceneTitle } from "@/components/ui/SceneTitle";
 
 export const metadata: Metadata = {
@@ -11,38 +13,42 @@ export const metadata: Metadata = {
 const faNum = (n: number) => n.toLocaleString("fa-IR");
 
 export default async function FamilyPage() {
-  const trees = await familyTrees();
+  const [trees, graph] = await Promise.all([familyTrees(), familyGraph()]);
+  const layout = layoutFamily(trees, graph.parentsOf, graph.names);
   return (
     <main id="main" className="flex-1">
-      <section className="grain relative isolate overflow-hidden border-b border-gold/20 px-6 pb-12 pt-36 sm:px-10">
+      <section className="grain relative isolate overflow-hidden border-b border-gold/20 px-6 pb-10 pt-36 sm:px-10">
         <div className="mx-auto max-w-6xl">
           <SceneTitle
             level={1}
             eyebrow="خاندان‌ها"
             title="تبارنامهٔ شاهنامه"
-            lead="چه کسی با چه کسی پیوند بست و فرزندشان که شد. کنار هر پیوند دکمهٔ «بیت» هست: بیتی از خود شاهنامه که آن پیوند را می‌گوید، با پیوند به جای آن در متن."
+            lead="چه کسی با چه کسی پیوند بست و فرزندشان که شد. روی هر نام بزنید تا پدر و مادر، همسر و فرزندانش را ببینید، همراه با بیتی از خود شاهنامه که هر پیوند را می‌گوید."
           />
-          <nav aria-label="خاندان‌ها" className="mt-8 flex flex-wrap gap-2">
-            {trees.map((t) => (
-              <a key={t.id} href={`#${t.id}`} className="rounded-full border border-gold/30 px-3 py-1 text-caption text-parchment hover:border-gold hover:text-gold">
-                {t.title}
-              </a>
-            ))}
-          </nav>
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:px-10 lg:grid-cols-2">
-        {trees.map((t) => (
-          <section key={t.id} id={t.id} aria-labelledby={`${t.id}-h`} className="min-w-0 scroll-mt-28 rounded-control border border-gold/20 bg-charcoal/30 p-4 sm:p-6">
-            <h2 id={`${t.id}-h`} className="font-display text-2xl text-gold">{t.title}</h2>
-            {t.blurb && <p className="mt-1 text-caption text-stone">{t.blurb}</p>}
-            <div className="mt-4 space-y-4 overflow-x-auto pb-2">
-              {t.roots.map((r) => <Person key={r.id} node={r} />)}
-            </div>
-          </section>
-        ))}
+      <div className="mx-auto max-w-[1600px] px-3 py-8 sm:px-6">
+        <FamilyChart layout={layout} people={graph.people} links={graph.links} cites={graph.cites} />
       </div>
+
+      <details className="group mx-auto max-w-6xl px-6 pb-6 sm:px-10">
+        <summary className="cursor-pointer list-none font-display text-xl text-gold hover:text-gold-hi [&::-webkit-details-marker]:hidden">
+          <span aria-hidden className="me-2 inline-block transition-transform group-open:-rotate-90">◂</span>
+          نمای فهرستی خاندان‌ها
+        </summary>
+        <div className="mt-6 grid gap-10 lg:grid-cols-2">
+          {trees.map((t) => (
+            <section key={t.id} id={t.id} aria-labelledby={`${t.id}-h`} className="min-w-0 scroll-mt-28 rounded-control border border-gold/20 bg-charcoal/30 p-4 sm:p-6">
+              <h2 id={`${t.id}-h`} className="font-display text-2xl text-gold">{t.title}</h2>
+              {t.blurb && <p className="mt-1 text-caption text-stone">{t.blurb}</p>}
+              <div className="mt-4 space-y-4 overflow-x-auto pb-2">
+                {t.roots.map((r) => <Person key={r.id} node={r} />)}
+              </div>
+            </section>
+          ))}
+        </div>
+      </details>
 
       <div className="mx-auto max-w-6xl px-6 pb-16 sm:px-10">
         <p className="max-w-3xl text-caption leading-relaxed text-stone">

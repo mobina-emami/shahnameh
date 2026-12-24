@@ -87,3 +87,16 @@ export const familyCounts = {
   marriages: links.filter((l) => l.type === "spouse").length,
   parents: links.filter((l) => l.type === "parent").length,
 };
+
+export type FamilyPerson = Person;
+export type FamilyLink = RawLink;
+
+/** Everyone, every link and every cited passage, for the chart's detail panel. */
+export async function familyGraph() {
+  const cites: Record<string, Cite> = {};
+  await Promise.all([...new Set(links.map((l) => l.cite))].map(async (c) => (cites[c] = await resolve(c))));
+  const parentsOf: Record<string, string[]> = {};
+  for (const l of links) if (l.type === "parent") (parentsOf[l.b] ??= []).push(l.a);
+  const names = Object.fromEntries(Object.entries(people).map(([k, p]) => [k, p.name]));
+  return { people, links, cites, parentsOf, names };
+}
