@@ -33,7 +33,8 @@ export function Codex({ groups, art }: { groups: ResolvedGroup[]; art: "treasure
           <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
             {g.entries.map((e) => {
               const hero = e.character ? characterBySlug(e.character) : undefined;
-              const pic = `${art}-${e.id}`;
+              const own = `${art}-${e.id}`;
+              const pic = hasArt(own) || !e.art ? own : e.art;
               const story = e.story ? storyTitle(e.story) : undefined;
               return (
                 <article key={e.id} className="min-w-0">
@@ -50,7 +51,7 @@ export function Codex({ groups, art }: { groups: ResolvedGroup[]; art: "treasure
                             <SceneArt name={pic} alt={`تصویر ${e.name}`} sizes="(min-width: 640px) 13rem, 90vw" zoom />
                           </div>
                         )}
-                        {!hasArt(pic) && hero && hasPortrait(hero.slug) && (
+                        {!hasArt(pic) && e.portrait && hero && hasPortrait(hero.slug) && (
                           <Link href={`/characters/${hero.slug}`} aria-label={hero.name} className="hidden w-28 shrink-0 sm:block">
                             <Portrait slug={hero.slug} name={hero.name} />
                           </Link>

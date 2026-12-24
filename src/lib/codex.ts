@@ -30,6 +30,10 @@ export type Entry = {
   cites: string[];
   character?: string;
   story?: string;
+  /** Picture from another entry that shows this very scene, until it has its own. */
+  art?: string;
+  /** The character's portrait is a picture of the entry itself (e.g. the Simurgh). */
+  portrait?: boolean;
 };
 export type Group = { id: string; title: string; lead: string; entries: Entry[] };
 
