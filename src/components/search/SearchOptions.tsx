@@ -7,7 +7,10 @@ const fa = new Intl.NumberFormat("fa-IR");
 
 export type Options = {
   mode: "hybrid" | "hybrid_rerank" | "dense" | "bm25";
-  expand: boolean;
+  /** true / false / "auto" (the RAG decides: short question without a name => expand; a named question => not). */
+  expand: boolean | "auto";
+  /** Automatic name filter from the question (GLiNER2). */
+  auto: boolean;
   clean: boolean;
   k: number | null;
   entity: string;
@@ -15,7 +18,13 @@ export type Options = {
   off: string[];
 };
 
-export const DEFAULT_OPTIONS: Options = { mode: "hybrid", expand: false, clean: true, k: null, entity: "", off: [] };
+export const DEFAULT_OPTIONS: Options = { mode: "hybrid", expand: "auto", auto: true, clean: true, k: null, entity: "", off: [] };
+
+const EXPANDS: { v: Options["expand"]; label: string }[] = [
+  { v: "auto", label: "خودکار" },
+  { v: true, label: "همیشه" },
+  { v: false, label: "هرگز" },
+];
 
 const MODES: { v: Options["mode"]; label: string; hint: string }[] = [
   { v: "hybrid", label: "ترکیبی BM25 + برداری", hint: "پیشنهادی؛ هم واژه‌های پرسش و هم معنا" },
@@ -36,7 +45,7 @@ function groupOf(it: Item): Group {
   return "other";
 }
 
-function labelOf(it: Item): string {
+export function labelOf(it: Item): string {
   const m = it.source.match(/CD (\d+) - Track (\d+)/i);
   if (m) return `لوح ${fa.format(Number(m[1]))}، قطعهٔ ${fa.format(Number(m[2]))}`;
   if (/\.pdf$/i.test(it.source)) return "کتاب «آفرین فردوسی»";
@@ -97,7 +106,9 @@ export function SearchOptions({ value, onChange }: { value: Options; onChange: (
         <span>تنظیمات جستجو</span>
         <span className="text-caption text-stone">
           {MODES.find((m) => m.v === value.mode)?.label}
-          {value.expand && " · گسترش پرسش"}
+          {value.expand === true && " · گسترش پرسش"}
+          {value.expand === "auto" && " · گسترش خودکار"}
+          {value.auto && !value.entity && " · فیلتر خودکار نام‌ها"}
           {value.entity && ` · فقط «${value.entity}»`}
           {items && active < total && ` · ${fa.format(active)} از ${fa.format(total)} منبع`}
         </span>
@@ -119,11 +130,28 @@ export function SearchOptions({ value, onChange }: { value: Options; onChange: (
             ))}
           </div>
 
+          <div className="mt-5">
+            <span className="text-parchment">گسترش پرسش با LLM</span>
+            <span className="block text-caption text-stone">
+              بازنویسی، ترجمه و پاسخ فرضی؛ حدود ۱۰ تا ۴۰ ثانیه کندتر. خودکار: پرسش کوتاه و بی‌نام گسترش می‌یابد، پرسشی که نام مشخص دارد نه.
+            </span>
+            <div className="mt-2 flex flex-wrap gap-4">
+              {EXPANDS.map((x) => (
+                <label key={String(x.v)} className="flex cursor-pointer items-center gap-2">
+                  <input type="radio" name="expand" checked={value.expand === x.v} onChange={() => set({ expand: x.v })} className="accent-[var(--color-gold)]" />
+                  <span className="text-parchment/90">{x.label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
           <label className="mt-5 flex cursor-pointer items-start gap-3">
-            <input type="checkbox" checked={value.expand} onChange={(e) => set({ expand: e.target.checked })} className="mt-1.5 accent-[var(--color-gold)]" />
+            <input type="checkbox" checked={value.auto} onChange={(e) => set({ auto: e.target.checked })} className="mt-1.5 accent-[var(--color-gold)]" />
             <span>
-              <span className="text-parchment">گسترش پرسش با LLM</span>
-              <span className="block text-caption text-stone">بازنویسی، ترجمه و پاسخ فرضی؛ پرسش اصلی همیشه وزن اول را دارد. حدود ۱۰ تا ۴۰ ثانیه کندتر.</span>
+              <span className="text-parchment">فیلتر خودکار نام‌ها</span>
+              <span className="block text-caption text-stone">
+                نام شخصیت یا جایی که در پرسش آمده (مثلاً سیاوش) با GLiNER2 پیدا می‌شود و فقط بخش‌هایی که آن نام را دارند جستجو می‌شوند.
+              </span>
             </span>
           </label>
 

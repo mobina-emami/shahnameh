@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Source, StreamEvent, Summary } from "@/lib/rag";
+import type { AutoEvent, Source, StreamEvent, Summary } from "@/lib/rag";
 import { SourceCard } from "@/components/search/SourceCard";
-import { DEFAULT_OPTIONS, SearchOptions, type Options } from "@/components/search/SearchOptions";
+import { DEFAULT_OPTIONS, labelOf, SearchOptions, type Options } from "@/components/search/SearchOptions";
 import { ManuscriptFrame } from "@/components/ornament/ManuscriptFrame";
 import { Button } from "@/components/ui/Button";
 import { isStaticSite, ragUrl } from "@/lib/backend";
@@ -19,9 +19,10 @@ type State = {
   summary: Summary | null;
   answer: string;
   error: string | null;
+  auto: AutoEvent | null;
 };
 
-const EMPTY: State = { busy: false, stages: [], sources: [], summary: null, answer: "", error: null };
+const EMPTY: State = { busy: false, stages: [], sources: [], summary: null, answer: "", error: null, auto: null };
 
 /** Question box, live search stages, the answer, and ranked sources. */
 export function SearchClient() {
@@ -62,6 +63,7 @@ export function SearchClient() {
           clean: o.clean,
           k: o.k,
           entity: o.entity || null,
+          auto: o.auto ? null : false,
           sources: o.off.length ? await activeSources(o.off) : null,
         }),
         signal: ctl.signal,
@@ -86,6 +88,7 @@ export function SearchClient() {
               case "replace": return { ...s, answer: ev.text };
               case "clean":
                 return { ...s, sources: s.sources.map((x) => (ev.items[x.rank] ? { ...x, snippet: ev.items[x.rank] } : x)) };
+              case "auto": return { ...s, auto: ev };
               case "error": return { ...s, error: ev.text };
               default: return s;
             }
@@ -159,6 +162,27 @@ export function SearchClient() {
 
         {st.error && <p className="border-s-2 border-burgundy-hi ps-4 text-parchment">{st.error}</p>}
 
+        {st.auto && (
+          <AutoFilter
+            key={asked}
+            ev={st.auto}
+            busy={st.busy}
+            onRemove={(rest) => {
+              // The names left stay as an ordinary name filter (shown in the options); the automatic filter is off for this one search only.
+              const o = { ...opt, entity: rest.join("،") };
+              setOpt(o);
+              ask(asked, { ...o, auto: false });
+            }}
+            onOnly={async (keep) => {
+              const lib = await librarySources();
+              const k = new Set(keep);
+              const o = { ...opt, off: lib.filter((s) => !k.has(s)) };
+              setOpt(o);
+              ask(asked, o);
+            }}
+          />
+        )}
+
         {st.answer && (
           <ManuscriptFrame illuminated className="bg-charcoal/50">
             <h2 className="text-caption text-gold">پاسخ</h2>
@@ -203,11 +227,102 @@ export function SearchClient() {
 
 /** Turn the switched-off list into the list of sources to search (the API takes the ones to keep). */
 let libCache: string[] | null = null;
-async function activeSources(off: string[]): Promise<string[]> {
+async function librarySources(): Promise<string[]> {
   if (!libCache) {
     const d = (await (await fetch(ragUrl("library"))).json()) as { source: string }[];
     libCache = d.map((x) => x.source);
   }
+  return libCache;
+}
+async function activeSources(off: string[]): Promise<string[]> {
   const o = new Set(off);
-  return libCache.filter((s) => !o.has(s));
+  return (await librarySources()).filter((s) => !o.has(s));
+}
+
+/** «لوح ۳، قطعهٔ ۱ · title» for a talk, the book's name, or the Shahnameh story title. */
+function sourceLabel(s: { source: string; title: string }): string {
+  const l = labelOf({ source: s.source, title: s.title });
+  return l !== s.title && /CD \d+ - Track \d+/i.test(s.source) ? `${l} · ${s.title}` : l;
+}
+
+/** The automatic name filter: a removable chip per name, why the question was (not) expanded, and the ticked sources. */
+function AutoFilter({ ev, busy, onRemove, onOnly }: {
+  ev: AutoEvent;
+  busy: boolean;
+  onRemove: (rest: string[]) => void;
+  onOnly: (keep: string[]) => void;
+}) {
+  const [off, setOff] = useState<Set<string>>(new Set());
+  const used = (ev.entities ?? []).filter((e) => e.used !== false);
+  const groups: Record<string, NonNullable<AutoEvent["sources"]>> = {};
+  (ev.sources ?? []).forEach((s) => (groups[s.type] ??= []).push(s));
+  if (!ev.applied && !ev.note && !ev.expand_reason) return null;
+  return (
+    <div className="border border-gold/25 bg-ink/60 px-5 py-4 text-caption">
+      <div className="flex flex-wrap items-center gap-2">
+        {ev.applied &&
+          used.map((e) => (
+            <span key={e.name} className="inline-flex items-center gap-1 rounded-pill py-1 ps-3 pe-1 text-gold ring-1 ring-gold/60">
+              فیلتر خودکار: {e.name}
+              <button
+                type="button"
+                disabled={busy}
+                aria-label={`برداشتن فیلتر ${e.name}`}
+                title="برداشتن این فیلتر و جستجوی دوباره"
+                onClick={() => onRemove(used.filter((u) => u !== e).map((u) => u.name))}
+                className="px-2 text-base leading-none hover:text-parchment disabled:opacity-40"
+              >
+                ×
+              </button>
+            </span>
+          ))}
+        {ev.note && (
+          <span className="text-stone">
+            {ev.applied ? "" : "🏷 "}
+            {ev.note}
+            {ev.applied && ev.count ? ` — ${fa.format(ev.count)} بخش` : ""}
+          </span>
+        )}
+      </div>
+      {ev.expand_reason && <p className="mt-2 text-stone">🧭 {ev.expand_reason}</p>}
+      {ev.applied && (ev.sources?.length ?? 0) > 0 && (
+        <details className="mt-3">
+          <summary className="cursor-pointer text-parchment/85 hover:text-gold">
+            منابعی که این نام را دارند ({fa.format(ev.sources!.length)}) — تیک‌خورده‌ها جستجو شدند
+          </summary>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            {Object.entries(groups).map(([t, list]) => (
+              <fieldset key={t}>
+                <legend className="text-gold">{t}</legend>
+                {list.map((s) => (
+                  <label key={s.source} className="mt-1 flex cursor-pointer items-center gap-2 text-parchment/85">
+                    <input
+                      type="checkbox"
+                      checked={!off.has(s.source)}
+                      onChange={(e) => {
+                        const n = new Set(off);
+                        if (e.target.checked) n.delete(s.source);
+                        else n.add(s.source);
+                        setOff(n);
+                      }}
+                      className="accent-[var(--color-gold)]"
+                    />
+                    {sourceLabel(s)} ({fa.format(s.count)})
+                  </label>
+                ))}
+              </fieldset>
+            ))}
+          </div>
+          <button
+            type="button"
+            disabled={busy || off.size === ev.sources!.length}
+            onClick={() => onOnly(ev.sources!.filter((s) => !off.has(s.source)).map((s) => s.source))}
+            className="mt-4 rounded-pill px-4 py-1 text-parchment/85 ring-1 ring-gold/40 hover:text-gold hover:ring-gold disabled:opacity-40"
+          >
+            جستجوی دوباره فقط در منابع تیک‌خورده
+          </button>
+        </details>
+      )}
+    </div>
+  );
 }

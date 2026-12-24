@@ -28,7 +28,22 @@ export type StreamEvent =
   | { type: "replace"; text: string }
   | { type: "clean"; items: Record<string, string> }
   | { type: "error"; text: string }
+  | AutoEvent
   | { type: "done" };
+
+/** Automatic name filter the RAG applied from the question (GLiNER2), and its query-expansion decision. */
+export type AutoEvent = {
+  type: "auto";
+  applied: boolean;
+  expand: boolean;
+  expand_reason: string;
+  entities?: { name: string; label: string; count: number; via: string; used?: boolean }[];
+  match?: "all" | "some" | "any" | "none";
+  count?: number;
+  note?: string;
+  seconds?: number | null;
+  sources?: { source: string; title: string; type: string; count: number }[];
+};
 
 const GANJOOR = /^https?:\/\/(?:www\.)?ganjoor\.net\/ferdousi\/shahname\/([^#?]+?)\/?(?:#bn(\d+))?$/;
 
