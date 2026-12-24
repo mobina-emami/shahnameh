@@ -1,4 +1,8 @@
 {
+ "being-ab-heyvan": {
+  "width": 1122,
+  "height": 1402
+ },
  "being-akvan": {
   "width": 1122,
   "height": 1402
@@ -8,6 +12,18 @@
   "height": 1402
  },
  "being-barmayeh": {
+  "width": 1122,
+  "height": 1402
+ },
+ "being-damavand": {
+  "width": 1122,
+  "height": 1402
+ },
+ "being-dezh-bahman": {
+  "width": 1122,
+  "height": 1402
+ },
+ "being-dezh-sepid": {
   "width": 1122,
   "height": 1402
  },
@@ -27,7 +43,47 @@
   "width": 1122,
   "height": 1402
  },
+ "being-fire-sadeh": {
+  "width": 1122,
+  "height": 1402
+ },
+ "being-gang-dezh": {
+  "width": 1122,
+  "height": 1402
+ },
+ "being-gang-dezhhukht": {
+  "width": 1122,
+  "height": 1402
+ },
  "being-haftvad-worm": {
+  "width": 1122,
+  "height": 1402
+ },
+ "being-kabul": {
+  "width": 1122,
+  "height": 1402
+ },
+ "being-kavus-flight": {
+  "width": 1199,
+  "height": 1312
+ },
+ "being-mazandaran": {
+  "width": 1122,
+  "height": 1402
+ },
+ "being-rostam-birth": {
+  "width": 1199,
+  "height": 1312
+ },
+ "being-ruyin-dezh": {
+  "width": 1122,
+  "height": 1402
+ },
+ "being-sadd-eskandar": {
+  "width": 1122,
+  "height": 1402
+ },
+ "being-samangan": {
   "width": 1122,
   "height": 1402
  },
@@ -35,7 +91,15 @@
   "width": 1122,
   "height": 1402
  },
+ "being-writing": {
+  "width": 1122,
+  "height": 1402
+ },
  "being-yajuj": {
+  "width": 1122,
+  "height": 1402
+ },
+ "being-zabolestan": {
   "width": 1122,
   "height": 1402
  },
