@@ -21,7 +21,7 @@ Use this exact style for every image I ask for in this chat. Black ink manga ill
 | story-akvan | The demon Akvan lifting the piece of ground on which Rostam lies asleep high into the sky, sea on one side and mountains on the other. |
 | story-bizhan | Bizhan chained at the bottom of a deep dark pit, looking up; Manizheh leaning over the opening beside a giant boulder. |
 | story-haft-khan-esfandiyar | Esfandiyar bursting out of a wooden chest on a chariot studded with blades, inside the jaws of a colossal dragon. |
-| story-rostam-esfandiyar | Two warriors facing each other across a battlefield: Rostam drawing a bow with a two-pronged tamarisk arrow, Esfandiyar on a black horse. |
+| story-rostam-esfandiyar | Two warriors facing each other across a battlefield: Rostam drawing a bow with a long tamarisk arrow, Esfandiyar on a black horse. |
 | story-rostam-shaghad | The dying Rostam at the edge of a pit lined with blades, shooting an arrow through an old hollow plane tree behind which the traitor Shaghad hides. |
 
 ## دستهٔ ۲: گنجینه (۱۶ تصویر، فقط خود شیء)
@@ -36,7 +36,7 @@ Use this exact style for every image I ask for in this chat. Black ink manga ill
 | treasure-parviz | An underground royal treasury with seven heaps of chests, jewels, brocades and gold. |
 | treasure-haft-cheshmeh | A single royal jewel ornament set with seven large gems, on dark cloth. |
 | treasure-babr-bayan | Rostam's leopard-skin battle coat displayed on a stand with his helmet. |
-| treasure-tir-gaz | A straight tamarisk arrow with two arrowheads and feathers, lying beside a tamarisk branch by the sea. |
+| treasure-tir-gaz | A straight tamarisk arrow with an old fine arrowhead and feathers, lying beside a tamarisk branch by the sea. |
 | treasure-kaman | A great war bow with two arrows lying at the edge of a pit of blades. |
 | treasure-zanjir | A fine steel chain wrapped around a warrior's upper arm, glowing faintly. |
 | treasure-par | A single large ornate Simurgh feather, its tip starting to burn above a brazier. |
