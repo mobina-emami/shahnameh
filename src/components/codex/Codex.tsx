@@ -1,0 +1,77 @@
+import Link from "next/link";
+import type { ResolvedGroup } from "@/lib/codex";
+import { storyTitle } from "@/lib/codex";
+import { characterBySlug } from "@/lib/characters";
+import { ManuscriptFrame } from "@/components/ornament/ManuscriptFrame";
+import { Portrait, hasPortrait } from "@/components/characters/Portrait";
+import { Verses } from "./Verses";
+
+const faNum = (n: number) => n.toLocaleString("fa-IR");
+
+/** Grouped encyclopedia entries (world and treasury), each backed by couplets. */
+export function Codex({ groups }: { groups: ResolvedGroup[] }) {
+  return (
+    <>
+      <nav aria-label="بخش‌های این صفحه" className="mx-auto max-w-6xl px-6 pt-10 sm:px-10">
+        <ul className="flex flex-wrap gap-2">
+          {groups.map((g) => (
+            <li key={g.id}>
+              <a href={`#${g.id}`} className="inline-flex min-h-11 items-center gap-2 px-5 text-parchment/85 ring-1 ring-gold/30 transition-colors hover:ring-gold">
+                {g.title}
+                <span className="text-caption text-gold">{faNum(g.entries.length)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {groups.map((g) => (
+        <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="mx-auto max-w-6xl scroll-mt-20 px-6 py-14 sm:px-10">
+          <h2 id={`${g.id}-h`} className="font-display text-h2 text-gold">{g.title}</h2>
+          <p className="mt-2 text-lead text-parchment/75">{g.lead}</p>
+          <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
+            {g.entries.map((e) => {
+              const hero = e.character ? characterBySlug(e.character) : undefined;
+              const story = e.story ? storyTitle(e.story) : undefined;
+              return (
+                <article key={e.id} className="min-w-0">
+                  <ManuscriptFrame className="bg-charcoal/40">
+                    <div id={e.id} className="scroll-mt-28">
+                      <div className="flex items-start gap-5">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-display text-h3 leading-tight text-parchment">{e.name}</h3>
+                          {e.owner && <p className="mt-1 text-caption text-gold">{e.owner}</p>}
+                          <p className="mt-3 leading-loose text-parchment/85">{e.text}</p>
+                        </div>
+                        {hero && hasPortrait(hero.slug) && (
+                          <Link href={`/characters/${hero.slug}`} aria-label={hero.name} className="hidden w-28 shrink-0 sm:block">
+                            <Portrait slug={hero.slug} name={hero.name} />
+                          </Link>
+                        )}
+                      </div>
+                      <div className="mt-5 space-y-4">
+                        {e.cites.map((c) => (
+                          <Verses key={c.href} cite={c} stacked />
+                        ))}
+                      </div>
+                      {(story || hero) && (
+                        <p className="mt-5 flex flex-wrap gap-x-6 text-caption">
+                          {story && (
+                            <Link href={`/stories/${e.story}`} className="py-1 text-gold hover:text-gold-hi">داستان: {story}</Link>
+                          )}
+                          {hero && (
+                            <Link href={`/characters/${hero.slug}`} className="py-1 text-gold hover:text-gold-hi">پهلوان: {hero.name}</Link>
+                          )}
+                        </p>
+                      )}
+                    </div>
+                  </ManuscriptFrame>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </>
+  );
+}

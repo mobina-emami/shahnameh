@@ -1,10 +1,19 @@
 import { tracks, totals, faNum, faDuration } from "@/lib/content";
 import { Reveal } from "@/components/fx/Reveal";
-import { ManuscriptFrame } from "@/components/ornament/ManuscriptFrame";
+import { TalkShelf } from "@/components/audio/TalkShelf";
+import summaries from "@/data/talk_summaries.json";
 
 /** The 16 CDs of Dr. Mahjoub's narration as a shelf of gold discs. */
 export function AudioSection() {
-  const cds = Array.from(new Set(tracks.map((t) => t.cd))).sort((a, b) => a - b);
+  const talks = [...tracks]
+    .sort((a, b) => a.cd - b.cd || a.track - b.track)
+    .map((t) => ({
+      id: t.id,
+      cd: t.cd,
+      track: t.track,
+      duration: faDuration(t.seconds),
+      summary: (summaries as Record<string, string>)[t.id] ?? "",
+    }));
   const hours = Math.floor(totals.seconds / 3600);
   const minutes = Math.round((totals.seconds % 3600) / 60);
 
@@ -34,33 +43,13 @@ export function AudioSection() {
             </div>
           </dl>
           <p className="mt-8 text-caption leading-6 text-stone">
-            پخش‌کنندهٔ صوتی در مرحلهٔ بعد به همین فایل‌ها وصل می‌شود. فعلاً این فهرست فقط برای دیدن است و دکمهٔ
-            پخش ندارد.
+            روی هر قطعه بزنید تا پخش شود؛ زیرنویس همراه صدا می‌آید. زیرنویس‌ها و چکیده‌ها ماشینی‌اند و شاید لغزش داشته باشند.
           </p>
         </Reveal>
 
-        <ManuscriptFrame>
-          <ol className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
-            {cds.map((cd, i) => {
-              const parts = tracks.filter((t) => t.cd === cd);
-              return (
-                <Reveal as="li" key={cd} delay={(i % 4) * 70} className="flex items-center gap-3">
-                  <svg viewBox="0 0 40 40" className="h-11 w-11 shrink-0 text-gold" aria-hidden="true">
-                    <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" strokeOpacity=".7" />
-                    <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" strokeOpacity=".25" />
-                    <circle cx="20" cy="20" r="3" fill="currentColor" />
-                  </svg>
-                  <div className="leading-6">
-                    <p className="font-bold text-parchment">لوح {faNum(cd)}</p>
-                    <p className="text-caption text-stone">
-                      {parts.map((t) => faDuration(t.seconds)).join(" · ")}
-                    </p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </ol>
-        </ManuscriptFrame>
+        <div className="min-w-0">
+          <TalkShelf talks={talks} />
+        </div>
       </div>
     </section>
   );

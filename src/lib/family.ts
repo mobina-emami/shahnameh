@@ -27,7 +27,7 @@ export type FSpouse = { id: string; person: Person; rel: Rel; ref?: Ref; childre
 export type FNode = { id: string; person: Person; anchor: string; spouses: FSpouse[]; children: FChild[] };
 export type FTree = { id: string; title: string; blurb?: string; roots: FNode[] };
 
-async function resolve(cite: string): Promise<Cite> {
+export async function resolve(cite: string): Promise<Cite> {
   const m = cite.match(/^(\w+)\/(sh\d+)#(\d+)(?:-(\d+))?$/);
   if (!m) throw new Error(`bad citation ${cite}`);
   const [, slug, part, from, to] = m;
