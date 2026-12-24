@@ -17,7 +17,7 @@ export default async function Page() {
           <SceneTitle level={1} eyebrow="موجودات، جاها و آغازها" title="جهان اسطوره" lead="دیوها و سیمرغ، کوه‌ها و دژها، و آغاز آتش و نوروز؛ هرکدام با بیتی از خود شاهنامه." />
         </div>
       </section>
-      <Codex groups={groups} />
+      <Codex groups={groups} art="being" />
       <p className="mx-auto max-w-6xl px-6 pb-16 text-caption leading-relaxed text-stone sm:px-10">
         شرح‌های کوتاه از روی همان بیت‌ها نوشته شده‌اند. این فهرست گزیده است و همهٔ موجودات و جاهای شاهنامه را در بر ندارد.
       </p>

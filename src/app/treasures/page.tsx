@@ -17,7 +17,7 @@ export default async function Page() {
           <SceneTitle level={1} eyebrow="چیزهای نام‌آور" title="گنجینه" lead="درفش کاویانی، جام گیتی‌نمای، ببر بیان و چیزهای دیگری که سرنوشت داستان‌ها به آن‌ها بند است؛ هرکدام با بیت گواه." />
         </div>
       </section>
-      <Codex groups={groups} />
+      <Codex groups={groups} art="treasure" />
       <p className="mx-auto max-w-6xl px-6 pb-16 text-caption leading-relaxed text-stone sm:px-10">
         شرح‌های کوتاه از روی همان بیت‌ها نوشته شده‌اند. این فهرست گزیده است و همهٔ گنج‌ها و رزم‌افزارهای شاهنامه را در بر ندارد.
       </p>

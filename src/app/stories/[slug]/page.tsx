@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { stories, storyScenes } from "@/lib/codex";
 import { resolve } from "@/lib/family";
 import { characterBySlug } from "@/lib/characters";
+import { SceneArt } from "@/components/codex/SceneArt";
 import { Verses } from "@/components/codex/Verses";
 import { Portrait, hasPortrait } from "@/components/characters/Portrait";
 import { SceneTitle } from "@/components/ui/SceneTitle";
@@ -32,10 +33,13 @@ export default async function StoryPage({ params }: Props) {
   return (
     <main id="main" className="flex-1">
       <section className="grain relative isolate overflow-hidden border-b border-gold/20 px-6 pb-14 pt-32 sm:px-10">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+          <div className="min-w-0">
           <Link href="/stories" className="inline-block py-2 text-caption text-gold hover:text-gold-hi">همهٔ داستان‌ها</Link>
           <SceneTitle level={1} eyebrow={`${faNum(scenes.length)} صحنه`} title={story.title} lead={story.lead} />
           <Verses cite={verse} className="mt-8 max-w-3xl text-lead" />
+          </div>
+          <SceneArt name={`story-${story.slug}`} alt={`صحنه‌ای از داستان ${story.title}`} sizes="(min-width: 768px) 40vw, 100vw" priority zoom />
         </div>
       </section>
 

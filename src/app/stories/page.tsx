@@ -3,7 +3,7 @@ import Link from "next/link";
 import { stories } from "@/lib/codex";
 import { MangaPanel } from "@/components/ui/MangaPanel";
 import { SceneTitle } from "@/components/ui/SceneTitle";
-import { Portrait, hasPortrait } from "@/components/characters/Portrait";
+import { SceneArt } from "@/components/codex/SceneArt";
 import { characterBySlug } from "@/lib/characters";
 
 export const metadata: Metadata = {
@@ -28,15 +28,17 @@ export default function StoriesPage() {
       </section>
       <ul className="mx-auto grid max-w-6xl gap-5 px-6 py-14 sm:grid-cols-2 sm:px-10 lg:grid-cols-3">
         {stories.map((s, i) => {
-          const face = s.cover && hasPortrait(s.cover) ? s.cover : undefined;
           const names = s.characters.map((c) => characterBySlug(c)?.name).filter(Boolean);
           return (
             <MangaPanel key={s.slug} as="li" tone={s.tone} seed={i + 51} cut={i % 4 === 0 ? "top-left" : "none"} className="flex flex-col">
-              {face && (
-                <div className="-mx-2 -mt-2 mb-6 sm:-mx-4 sm:-mt-4">
-                  <Portrait slug={face} name={characterBySlug(face)!.name} />
-                </div>
-              )}
+              <div className="-mx-2 -mt-2 mb-6 sm:-mx-4 sm:-mt-4">
+                <SceneArt
+                  name={`story-${s.slug}`}
+                  alt={`صحنه‌ای از داستان ${s.title}`}
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                  priority={i < 3}
+                />
+              </div>
               <h2 className="font-display text-[1.75rem] leading-tight text-parchment">
                 <Link href={`/stories/${s.slug}`} className="after:absolute after:inset-0 hover:text-gold focus-visible:text-gold">
                   {s.title}

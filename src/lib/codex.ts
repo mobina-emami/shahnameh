@@ -17,8 +17,6 @@ export type Story = {
   tone: Tone;
   section: string;
   characters: string[];
-  /** Character whose portrait stands on the card, until the story has its own art. */
-  cover?: string;
   lead: string;
   verse: string;
   /** [part] or [part, highlighted couplets], in reading order. */

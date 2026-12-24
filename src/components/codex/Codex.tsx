@@ -4,12 +4,13 @@ import { storyTitle } from "@/lib/codex";
 import { characterBySlug } from "@/lib/characters";
 import { ManuscriptFrame } from "@/components/ornament/ManuscriptFrame";
 import { Portrait, hasPortrait } from "@/components/characters/Portrait";
+import { SceneArt, hasArt } from "./SceneArt";
 import { Verses } from "./Verses";
 
 const faNum = (n: number) => n.toLocaleString("fa-IR");
 
 /** Grouped encyclopedia entries (world and treasury), each backed by couplets. */
-export function Codex({ groups }: { groups: ResolvedGroup[] }) {
+export function Codex({ groups, art }: { groups: ResolvedGroup[]; art: "treasure" | "being" }) {
   return (
     <>
       <nav aria-label="بخش‌های این صفحه" className="mx-auto max-w-6xl px-6 pt-10 sm:px-10">
@@ -32,18 +33,24 @@ export function Codex({ groups }: { groups: ResolvedGroup[] }) {
           <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
             {g.entries.map((e) => {
               const hero = e.character ? characterBySlug(e.character) : undefined;
+              const pic = `${art}-${e.id}`;
               const story = e.story ? storyTitle(e.story) : undefined;
               return (
                 <article key={e.id} className="min-w-0">
                   <ManuscriptFrame className="bg-charcoal/40">
                     <div id={e.id} className="scroll-mt-28">
-                      <div className="flex items-start gap-5">
+                      <div className={`flex items-start gap-5 ${hasArt(pic) ? "flex-col-reverse sm:flex-row" : ""}`}>
                         <div className="min-w-0 flex-1">
                           <h3 className="font-display text-h3 leading-tight text-parchment">{e.name}</h3>
                           {e.owner && <p className="mt-1 text-caption text-gold">{e.owner}</p>}
                           <p className="mt-3 leading-loose text-parchment/85">{e.text}</p>
                         </div>
-                        {hero && hasPortrait(hero.slug) && (
+                        {hasArt(pic) && (
+                          <div className="w-full shrink-0 sm:w-44 xl:w-52">
+                            <SceneArt name={pic} alt={`تصویر ${e.name}`} sizes="(min-width: 640px) 13rem, 90vw" zoom />
+                          </div>
+                        )}
+                        {!hasArt(pic) && hero && hasPortrait(hero.slug) && (
                           <Link href={`/characters/${hero.slug}`} aria-label={hero.name} className="hidden w-28 shrink-0 sm:block">
                             <Portrait slug={hero.slug} name={hero.name} />
                           </Link>
